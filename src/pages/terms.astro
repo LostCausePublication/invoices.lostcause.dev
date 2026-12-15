@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { brand } from '../data/brand';
+---
+
+<Base title={`Terms of use — ${brand.name}`} description={`${brand.name} is free, runs in the browser, and does not send your invoice anywhere.`}>
+  <div class="page container">
+    <article class="prose">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of use</h1>
+      <p class="meta">Effective date: December 5, 2026.</p>
+      <p class="lead">{brand.name} is a free website published by <a href={brand.author.url}>{brand.author.name}</a>. It runs in your browser. There is no account and no server that receives the invoice.</p>
+
+      <h2>The tool</h2>
+      <p>You fill in an invoice, preview it, and download a PDF. The file is created on your device. {brand.name} does not send it to your customer, a bank, or a tax office. You send it yourself, if you choose to.</p>
+      <p>The draft stays in this browser until you clear it or remove site data for this address. A private window, another device, or a cleared browser does not have a copy. There is no backup to restore.</p>
+
+      <h2>Your invoice</h2>
+      <p>You are responsible for what you put in the invoice and for how you use the PDF. The tool does not check tax numbers, IBAN checksums, or the fields a law might require. It is not tax, accounting, or legal advice. Check the invoice before you send it.</p>
+      <p>Do not use the tool to create an invoice you know is fraudulent.</p>
+
+      <h2>No warranty</h2>
+      <p>The site is provided as is, without a warranty. {brand.author.name} is not liable for a lost draft, a PDF that does not meet a legal form, or how you use the file.</p>
+      <p>The site can change or go away. There is no account to cancel.</p>
+
+      <h2>More</h2>
+      <p>Read the <a href="/privacy/">privacy page</a>. Questions can go through <a href={brand.author.url}>razvan.page</a> or the <a href={brand.repository}>source repository</a>.</p>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import EditorScript from '../components/EditorScript.astro';
+import Icon from '../components/Icon.astro';
+import Section from '../components/Section.astro';
+import { brand } from '../data/brand';
+import { themes } from '../lib/themes';
+
+const currencies = ['USD', 'EUR', 'GBP', 'RON', 'CHF', 'CAD', 'AUD', 'JPY', 'SEK', 'NOK', 'DKK', 'PLN'];
+---
+
+<Base title={`${brand.name} — ${brand.tagline}`} description={brand.description} app>
+  <noscript>
+    <p class="noscript">The editor and the PDF download need JavaScript. They still run in this browser, and the invoice is not uploaded.</p>
+  </noscript>
+
+  <form id="invoice-form" class="workspace" data-view="edit" novalidate>
+    <div class="view-tabs" role="tablist" aria-label="View">
+      <button type="button" class="view-tab" role="tab" id="tab-edit" aria-controls="pane-edit" aria-selected="true">Edit</button>
+      <button type="button" class="view-tab" role="tab" id="tab-preview" aria-controls="pane-preview" aria-selected="false" tabindex="-1">Preview</button>
+    </div>
+
+    <section class="panel" id="pane-edit" role="tabpanel" aria-labelledby="tab-edit">
+      <div class="panel-intro">
+        <h1>Make an invoice</h1>
+        <p>Fill it in, watch the paper, download the PDF. Nothing is uploaded.</p>
+      </div>
+
+      <div class="sections">
+        <Section id="company" step={1} title="Your business" placeholder="Who's sending this?" open>
+          <div class="fields">
+            <label class="wide"><span class="field-label">Name</span><input id="company-name" data-field="company.name" type="text" name="organization" autocomplete="organization" maxlength="200" placeholder="Acme Ltd" /></label>
+            <label class="wide"><span class="field-label">Address</span><textarea id="company-address" data-field="company.address" name="street-address" autocomplete="street-address" maxlength="2000" rows="3"></textarea></label>
+            <label><span class="field-label">Email</span><input id="company-email" data-field="company.email" type="email" autocomplete="email" maxlength="200" /></label>
+            <label><span class="field-label">Phone</span><input id="company-phone" data-field="company.phone" type="tel" autocomplete="tel" maxlength="80" /></label>
+            <label class="wide"><span class="field-label">Tax ID</span><input id="company-tax-id" data-field="company.taxId" type="text" autocomplete="off" maxlength="80" /></label>
+          </div>
+          <div class="logo-row">
+            <img id="company-logo-preview" alt="" hidden />
+            <label class="file-button button small">
+              <Icon name="upload" />
+              <span>Upload logo</span>
+              <input id="company-logo" class="sr-only" data-field="company.logo" type="file" accept="image/png,image/jpeg" />
+            </label>
+            <button type="button" id="remove-logo" class="button ghost small" hidden>Remove</button>
+            <p class="hint">PNG or JPEG, up to 150 KB.</p>
+          </div>
+        </Section>
+
+        <Section id="customer" step={2} title="Customer" placeholder="Who's paying?" open>
+          <div class="fields">
+            <label class="wide"><span class="field-label">Name</span><input id="customer-name" data-field="customer.name" type="text" autocomplete="off" maxlength="200" /></label>
+            <label class="wide"><span class="field-label">Address</span><textarea id="customer-address" data-field="customer.address" autocomplete="off" maxlength="2000" rows="3"></textarea></label>
+            <label><span class="field-label">Email</span><input id="customer-email" data-field="customer.email" type="email" autocomplete="off" maxlength="200" /></label>
+            <label><span class="field-label">Phone</span><input id="customer-phone" data-field="customer.phone" type="tel" autocomplete="off" maxlength="80" /></label>
+            <label class="wide"><span class="field-label">Tax ID</span><input id="customer-tax-id" data-field="customer.taxId" type="text" autocomplete="off" maxlength="80" /></label>
+          </div>
+        </Section>
+
+        <Section id="details" step={3} title="Invoice details" placeholder="Number, dates and currency">
+          <div class="fields">
+            <label><span class="field-label">Number</span><input id="invoice-number" data-field="details.invoiceNumber" type="text" autocomplete="off" maxlength="60" placeholder="INV-0001" /></label>
+            <label><span class="field-label">Currency</span><input id="currency" data-field="details.currency" type="text" list="currency-list" autocomplete="off" maxlength="3" placeholder="USD" /></label>
+            <label><span class="field-label">Issued</span><input id="invoice-date" data-field="details.invoiceDate" type="date" autocomplete="off" /></label>
+            <label><span class="field-label">Due</span><input id="due-date" data-field="details.dueDate" type="date" autocomplete="off" /></label>
+          </div>
+          <datalist id="currency-list">
+            {currencies.map((code) => <option value={code} />)}
+          </datalist>
+          <p class="hint">Any three-letter currency code works. An invalid code is shown as USD.</p>
+        </Section>
+
+        <Section id="items" step={4} title="Line items" placeholder="What you're charging for" open>
+          <div id="line-items" class="items"></div>
+          <button type="button" id="add-line" class="button add-line">
+            <Icon name="plus" />
+            Add line
+          </button>
+          <div id="invoice-totals" class="totals-card" aria-live="polite"></div>
+        </Section>
+
+        <Section id="payment" step={5} title="Payment details" placeholder="Where the money goes">
+          <div class="fields">
+            <label><span class="field-label">Bank</span><input id="bank-name" data-field="payment.bankName" type="text" autocomplete="off" maxlength="120" /></label>
+            <label><span class="field-label">Account name</span><input id="account-name" data-field="payment.accountName" type="text" autocomplete="off" maxlength="120" /></label>
+            <label class="wide"><span class="field-label">Account number</span><input id="account-number" data-field="payment.accountNumber" type="text" autocomplete="off" maxlength="120" /></label>
+            <label><span class="field-label">IBAN</span><input id="iban" data-field="payment.iban" type="text" autocomplete="off" maxlength="120" /></label>
+            <label><span class="field-label">SWIFT</span><input id="swift" data-field="payment.swift" type="text" autocomplete="off" maxlength="120" /></label>
+          </div>
+        </Section>
+
+        <Section id="notes" step={6} title="Notes" placeholder="Optional. Terms, thanks, a gentle nudge">
+          <label><span class="field-label">Note</span><textarea id="notes" data-field="notes" maxlength="5000" rows="4"></textarea></label>
+        </Section>
+      </div>
+    </section>
+
+    <section class="canvas" id="pane-preview" role="tabpanel" aria-labelledby="tab-preview">
+      <h2 class="sr-only">Preview</h2>
+      <div class="canvas-bar">
+        <button type="button" id="theme-button" class="button theme-button" popovertarget="theme-popover" aria-haspopup="dialog">
+          <span id="theme-button-swatch" class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-button-label">Theme</span>
+          <strong id="theme-button-name">Classic</strong>
+          <Icon name="chevron" />
+        </button>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-out" class="icon-button small" aria-label="Zoom out"><Icon name="minus" /></button>
+          <output id="zoom-level" class="zoom-level" aria-live="polite">100%</output>
+          <button type="button" id="zoom-in" class="icon-button small" aria-label="Zoom in"><Icon name="plus" /></button>
+          <span class="zoom-divider" aria-hidden="true"></span>
+          <button type="button" id="zoom-fit" class="button ghost small" aria-pressed="true" title="Fit to width">Fit</button>
+          <span class="zoom-divider zoom-divider-actual" aria-hidden="true"></span>
+          <button type="button" id="zoom-actual" class="button ghost small zoom-actual" aria-pressed="false" title="Actual size">100%</button>
+        </div>
+      </div>
+
+      <div id="canvas-scroll" class="canvas-scroll">
+        <div id="preview-frame" class="preview-frame">
+          <div id="preview-root"></div>
+          <p id="preview-empty" class="preview-empty" hidden>Your invoice will appear here. Start with your business name.</p>
+        </div>
+      </div>
+
+      <div id="theme-popover" class="popover" popover role="dialog" aria-labelledby="theme-popover-title">
+        <p id="theme-popover-title" class="popover-title">Invoice theme</p>
+        <div class="theme-list" role="group" aria-label="Themes">
+          {
+            themes.map((theme) => (
+              <button type="button" class="theme-option" data-theme={theme.id} aria-pressed="false">
+                <span class="swatches" aria-hidden="true">
+                  <span class="swatch accent" />
+                  <span class="swatch ink" />
+                  <span class="swatch paper" />
+                </span>
+                <span>{theme.name}</span>
+              </button>
+            ))
+          }
+        </div>
+        <p id="theme-summary" class="hint"></p>
+        <div class="color-controls">
+          <label><span class="field-label">Accent</span><input type="color" id="color-accent" value="#6366f1" /></label>
+          <label><span class="field-label">Ink</span><input type="color" id="color-ink" value="#111827" /></label>
+          <label><span class="field-label">Paper</span><input type="color" id="color-background" value="#ffffff" /></label>
+        </div>
+        <div class="popover-footer">
+          <p class="hint">Saved on this theme, in this browser.</p>
+          <button type="button" id="reset-colors" class="button ghost small">Reset colors</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="mobile-bar">
+      <p class="mobile-total"><span>Total</span><strong id="mobile-total">USD 0.00</strong></p>
+      <button type="button" id="download-mobile" class="button primary" data-download>
+        <Icon name="download" />
+        <span class="button-label">Download PDF</span>
+      </button>
+    </div>
+  </form>
+  <EditorScript />
+</Base>

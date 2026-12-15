@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  step: number;
+  title: string;
+  placeholder: string;
+  open?: boolean;
+}
+
+const { id, step, title, placeholder, open = false } = Astro.props;
+---
+
+<details class="section" data-section={id} open={open}>
+  <summary>
+    <span class="section-step" aria-hidden="true">
+      <span class="step-number">{step}</span>
+      <Icon name="check" />
+    </span>
+    <span class="section-text">
+      <span class="section-title">{title}</span>
+      <span class="section-summary" data-summary={id} data-placeholder={placeholder}>{placeholder}</span>
+    </span>
+    <span class="sr-only" data-section-status={id}></span>
+    <Icon name="chevron" class="section-chevron" />
+  </summary>
+  <div class="section-body">
+    <slot />
+  </div>
+</details>

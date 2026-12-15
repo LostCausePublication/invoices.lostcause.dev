@@ -1,0 +1,33 @@
+{
+  "name": "invoice-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Make invoicing painless",
+  "license": "MIT",
+  "author": "Razvan Muntian",
+  "homepage": "https://github.com/LostCausePublication/invoices.lostcause.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LostCausePublication/invoices.lostcause.dev.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LostCausePublication/invoices.lostcause.dev/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "astro": "^7.5.1",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

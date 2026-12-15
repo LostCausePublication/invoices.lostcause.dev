@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { brand } from '../data/brand';
+---
+
+<Base title={`Privacy — ${brand.name}`} description={`${brand.name} stores the invoice only in your browser. It does not collect accounts, cookies, or uploads.`}>
+  <div class="page container">
+    <article class="prose">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy</h1>
+      <p class="meta">Effective date: December 5, 2026.</p>
+      <p class="lead">{brand.name} is published by <a href={brand.author.url}>{brand.author.name}</a>. This page describes this website. It is a static site. The invoice editor runs in your browser.</p>
+
+      <h2>What stays on your device</h2>
+      <p>The invoice draft is stored in localStorage under <code>invoice-editor.invoice</code>. Theme colors are stored under <code>invoice-editor.theme</code>. If you pick light or dark mode instead of following your system, that choice is stored under <code>invoice-editor.mode</code>. An optional logo, if you add one, is a PNG or JPEG under about 150 KB and is kept inside the invoice draft as a data URL.</p>
+      <p>That data does not leave the browser as part of using the site. There is no account, no upload, and no server copy. The PDF is built on your device and downloaded by your browser.</p>
+
+      <h2>What this site does not collect</h2>
+      <p>There are no accounts, no analytics, no advertising, and no third-party scripts. The site does not set tracking cookies. It does not receive your name, your customer's name, the logo, or the invoice contents.</p>
+      <p>Your browser may store form history on its own. That is the browser, not this site.</p>
+
+      <h2>How to delete it</h2>
+      <p>Clear removes the invoice draft from this browser. It does not reset theme colors. Reset colors on a theme removes your colors for that theme. Removing site data for {brand.url} deletes all three keys. Closing a private window does the same when the window closes.</p>
+
+      <h2>Your customers</h2>
+      <p>If you put someone else's details on an invoice, you are the one who holds that information, on your device, and you decide where the PDF goes. This page is not a promise about those obligations.</p>
+
+      <h2>Contact</h2>
+      <p>Questions can go through <a href={brand.author.url}>razvan.page</a>. The terms are on the <a href="/terms/">terms page</a>.</p>
+    </article>
+  </div>
+</Base>

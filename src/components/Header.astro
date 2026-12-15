@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import { brand } from '../data/brand';
+
+interface Props {
+  app?: boolean;
+}
+
+const { app = false } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  ['/media-kit/', 'Media kit'],
+  ['/privacy/', 'Privacy'],
+  ['/terms/', 'Terms'],
+] as const;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" width="26" height="26" alt="" />
+      <span>{brand.name}</span>
+    </a>
+    {
+      app ? (
+        <p class="promise" title="The draft is saved in this browser and never uploaded.">
+          <Icon name="lock" />
+          Private. Free. No signup.
+        </p>
+      ) : (
+        <nav class="header-nav" aria-label="Pages">
+          {nav.map(([href, label]) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+    <div class="header-actions">
+      {
+        app && (
+          <>
+            <p id="form-status" class="status" role="status" aria-live="polite" />
+            <button type="button" id="fill-example" class="button ghost" title="Fill example">
+              <Icon name="sparkles" />
+              <span class="label">Fill example</span>
+            </button>
+            <button type="button" id="clear" class="button ghost" title="Clear">
+              <Icon name="eraser" />
+              <span class="label">Clear</span>
+            </button>
+          </>
+        )
+      }
+      <button type="button" class="icon-button mode-toggle" data-mode-toggle aria-label="Color mode">
+        <Icon name="monitor" class="icon-system" />
+        <Icon name="sun" class="icon-light" />
+        <Icon name="moon" class="icon-dark" />
+      </button>
+      {
+        app ? (
+          <button type="button" id="download" class="button primary download-desktop" data-download>
+            <Icon name="download" />
+            <span class="button-label">Download PDF</span>
+          </button>
+        ) : (
+          <a class="button primary" href="/">
+            Make an invoice
+          </a>
+        )
+      }
+    </div>
+  </div>
+</header>

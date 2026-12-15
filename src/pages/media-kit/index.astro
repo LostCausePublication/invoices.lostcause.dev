@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brand } from '../../data/brand';
+import { themes } from '../../lib/themes';
+
+const colors = [
+  ['Indigo', brand.colors.indigo, 'chip-indigo'],
+  ['Indigo light, the logo', brand.colors.indigoLight, 'chip-indigo-light'],
+  ['Green', brand.colors.green, 'chip-green'],
+  ['Orange', brand.colors.orange, 'chip-orange'],
+  ['Ink', brand.colors.ink, 'chip-ink'],
+  ['Muted', brand.colors.muted, 'chip-muted'],
+  ['Line', brand.colors.line, 'chip-line'],
+  ['Background', brand.colors.background, 'chip-white'],
+] as const;
+---
+
+<Base title={`Media kit — ${brand.name}`} description={`Name, description, colors, fonts, and logo for writing about ${brand.name}.`}>
+  <div class="page container">
+    <article class="prose">
+      <p class="eyebrow">Press</p>
+      <h1>Media kit</h1>
+      <p class="lead">Name, description, colors, fonts, and logo for writing about the app. The same facts are in <a href="/media-kit/brand.json">brand.json</a>.</p>
+
+      <h2>Name</h2>
+      <p>Use this name, tagline, and description.</p>
+      <p><strong>{brand.name}</strong><br />{brand.tagline}</p>
+      <p>{brand.description}</p>
+
+      <h2>Logo</h2>
+      <p>The mark is one indigo shape. It is the same file on light and dark backgrounds.</p>
+      <ul class="kit-grid kit-logos">
+        <li class="kit-logo-tile light"><img src="/logo.svg" width="72" height="72" alt={`${brand.name} logo on a light background`} /></li>
+        <li class="kit-logo-tile dark"><img src="/logo.svg" width="72" height="72" alt={`${brand.name} logo on a dark background`} /></li>
+      </ul>
+      <p><a href="/logo.svg" download>Download logo.svg</a></p>
+
+      <h2>Type</h2>
+      <p>The interface uses Inter, served from this site. The invoice preview and the PDF use system and standard PDF fonts.</p>
+      <ul>
+        <li>Interface. <code>{brand.fonts.interface}</code></li>
+        <li>Preview sans, used by the Classic, Ink, and Forest themes. <code>{brand.fonts.previewSans}</code></li>
+        <li>Preview serif, used by the Paper theme. <code>{brand.fonts.serif}</code></li>
+        <li>PDF sans. {brand.fonts.pdfSans}</li>
+        <li>PDF serif. {brand.fonts.pdfSerif}</li>
+      </ul>
+
+      <h2>Color</h2>
+      <p>Indigo marks actions and focus. Green and orange only carry meaning: success and warnings.</p>
+      <ul class="kit-grid kit-colors">
+        {
+          colors.map(([name, hex, chip]) => (
+            <li class="color-card">
+              <span class:list={['chip', chip]} />
+              <span class="color-card-text">
+                <strong>{name}</strong>
+                <code>{hex}</code>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>Invoice themes</h2>
+      <p>The PDF uses one of these starting palettes. A visitor can change accent, ink, and background. That change stays in their browser and is not part of this kit.</p>
+      <ul class="kit-grid kit-themes">
+        {
+          themes.map((theme) => (
+            <li class="theme-card">
+              <div class="theme-card-head">
+                <span class="swatches theme-swatches" aria-hidden="true">
+                  <span class="swatch" style={`background:${theme.colors.accent}`} />
+                  <span class="swatch" style={`background:${theme.colors.ink}`} />
+                  <span class="swatch" style={`background:${theme.colors.background}`} />
+                </span>
+                <strong>{theme.name}</strong>
+              </div>
+              <p>{theme.description}</p>
+              <p>
+                Accent <code>{theme.colors.accent}</code>, ink <code>{theme.colors.ink}</code>, background <code>{theme.colors.background}</code>. PDF font {theme.font === 'serif' ? brand.fonts.pdfSerif : brand.fonts.pdfSans}.
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>Files</h2>
+      <ul class="kit-grid kit-files">
+        <li class="file-card"><a href="/logo.svg">logo.svg</a><span>Logo</span></li>
+        <li class="file-card"><a href="/media-kit/brand.json">brand.json</a><span>Name, colors, fonts, themes, and asset URLs</span></li>
+      </ul>
+    </article>
+  </div>
+</Base>

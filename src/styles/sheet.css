@@ -1,0 +1,103 @@
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 595px;
+  min-height: 842px;
+  box-sizing: border-box;
+  padding: 40px;
+  background: var(--paper, #fff);
+  color: var(--ink, #111827);
+  font-size: 11px;
+  line-height: 1.35;
+  transform-origin: top left;
+  overflow-wrap: anywhere;
+  color-scheme: light;
+}
+
+.sheet[data-font="serif"] { font-family: var(--doc-serif); }
+.sheet[data-font="sans"] { font-family: var(--doc-sans); }
+
+.sheet p { margin: 0 0 2px; }
+
+.sheet-header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+
+.sheet-from { max-width: 62%; }
+
+.company-name { font-size: 18px; font-weight: 700; }
+
+.invoice-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: right;
+  color: var(--accent, #6366f1);
+}
+
+.sheet-meta { text-align: right; font-size: 10px; }
+
+.meta-line { margin: 0; }
+
+.sheet .muted { color: var(--muted); }
+
+.sheet .pre { white-space: pre-wrap; }
+
+.sheet .logo { display: block; max-width: 120px; max-height: 48px; margin: 0 0 8px; }
+
+.header-rule { height: 2px; margin: 14px 0 16px; border: 0; background: var(--accent, #6366f1); }
+
+.sheet .block { margin-top: 14px; }
+
+.sheet .label {
+  margin: 0 0 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #6366f1);
+}
+
+.customer-name { font-weight: 700; }
+
+.sheet table { width: 100%; border-collapse: collapse; font-size: 10px; }
+
+.sheet th, .sheet td { padding: 4px; text-align: left; vertical-align: top; }
+
+.sheet th { background: var(--accent, #6366f1); color: var(--on-accent, #fff); font-weight: 700; }
+
+.sheet td { border-bottom: 1px solid var(--rule, #e5e7eb); }
+
+.sheet .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.sheet .totals { width: 54%; margin: 8px 0 0 auto; }
+
+.sheet .totals td { border-bottom: 0; padding-top: 3px; padding-bottom: 3px; }
+
+.sheet .totals .grand td {
+  border-top: 2px solid var(--accent, #6366f1);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.pair { display: flex; gap: 12px; margin: 0 0 2px; font-size: 10px; }
+
+.pair-label { width: 7.2rem; flex: none; }
+
+.sheet .is-focused {
+  border-radius: 2px;
+  outline: 1.5px solid #6366f1;
+  outline-offset: 2px;
+  background-color: rgba(99, 102, 241, 0.1);
+}
+
+.sheet tr.is-focused { outline: 0; background: none; }
+
+.sheet tr.is-focused td {
+  background-color: rgba(99, 102, 241, 0.12);
+  box-shadow: inset 0 1.5px 0 #6366f1, inset 0 -1.5px 0 #6366f1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet [data-field] { transition: background-color 0.15s ease, outline-color 0.15s ease; }
+}

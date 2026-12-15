@@ -1,0 +1,21 @@
+---
+import { brand } from '../data/brand';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; {year} {brand.name}. Made with love by <a href={brand.author.url}>{brand.author.name}</a>.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/media-kit/">Media kit</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href={brand.repository}>GitHub</a></li>
+        <li><a href={brand.writing}>lostcause.dev</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
